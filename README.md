@@ -9,6 +9,23 @@ Zero-dependency Node.js 22+ recursive-descent calculator engine (`calc/engine.mj
 ```sh
 node calc/cli.mjs "2 + 3 * (4 - 1)"
 node calc/cli.mjs --json "10 / 4"
+```
+
+## Phase 2: Calculator HTTP Service
+
+Zero-dependency `node:http` service (`calc/server.mjs`) reusing `calc/engine.mjs` unchanged.
+
+```sh
+PORT=8080 npm run serve
+curl http://127.0.0.1:8080/healthz
+curl -X POST http://127.0.0.1:8080/calculate \
+  -H 'Content-Type: application/json' \
+  -d '{"expression":"2 + 3 * (4 - 1)"}'
+```
+
+## Tests
+
+```sh
 npm test
 ```
 
